@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do you love me?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8cdd6;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      position: relative;
+      width: 350px;
+      height: 360px;
+      background: #fff;
+      border-radius: 18px;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .top-img {
+      width: 180px;
+      height: 180px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      width: 80px;
+      height: 80px;
+      margin: 20px 0 40px;
+      font-weight: 600;
+      object-fit: contain;
+    }
+
+    button {
+      padding: 10px 26px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #ff5c8a;
+      color: white;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%);
+    }
+
+    #noBtn {
+      background: #e0e0e0;
+      color: #333;
+      top: 150px;
+      left: 40px;
+    }
+
+    .note {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      font-size: 13px;
+      color: #777;
+    }
+
+    .result {
+      display: none;
+      font-size: 24px;
+      color: #ff5c8a;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+
+  <!-- Image for "Do you love me?" -->
+  <img src="flower.jpg" class="top-img" id="topImg">
+
+  <h2 id="question">will u be my valentine..? 💖</h2>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+
+  <div class="note" id="note">"no" seems a bit shy 😉</div>
+
+  <!-- Result text -->
+  <div class="result" id="result">I knew it heehee 😌💘</div>
+
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const box = document.getElementById("box");
+  const question = document.getElementById("question");
+  const result = document.getElementById("result");
+  const topImg = document.getElementById("topImg");
+  const note = document.getElementById("note");
+
+  // No button runs away
+  noBtn.addEventListener("mouseover", () => {
+    const maxX = box.clientWidth - noBtn.clientWidth;
+    const maxY = box.clientHeight - noBtn.clientHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  });
+
+  // Yes button click
+  yesBtn.addEventListener("click", () => {
+    question.style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    note.style.display = "none";
+
+    // Change image here
+    topImg.src = "cute.jpg";
+
+    result.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
